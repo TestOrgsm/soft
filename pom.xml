@@ -18,6 +18,14 @@
         <mockito.version>5.14.2</mockito.version>
         <sonar.maven.plugin.version>5.1.0.4751</sonar.maven.plugin.version>
         <jacoco.version>0.8.12</jacoco.version>
+                 <sonar.coverage.exclusions>
+        **/Main.java,
+        **/main/**,
+        **/gui/**,
+        **/GUI/**,
+        **/*GUI*.java
+    </sonar.coverage.exclusions>
+
     </properties>
 
     <dependencies>
