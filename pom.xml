@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -11,19 +12,23 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
+        <!-- Java -->
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
+        <!-- Testing -->
         <junit.version>5.11.0</junit.version>
         <mockito.version>5.14.2</mockito.version>
+
+        <!-- SonarQube -->
         <sonar.maven.plugin.version>5.1.0.4751</sonar.maven.plugin.version>
+        <sonar.organization>testorgsm</sonar.organization>
+        <sonar.projectKey>TestOrgsm_soft</sonar.projectKey>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+
+        <!-- JaCoCo -->
         <jacoco.version>0.8.12</jacoco.version>
-             <properties>
-    <sonar.organization>testorgsm</sonar.organization>
-    <sonar.projectKey>TestOrgsm_soft</sonar.projectKey>
-    <sonar.host.url>https://sonarcloud.io</sonar.host.url>
-</properties>
     </properties>
 
     <dependencies>
@@ -88,7 +93,7 @@
                 <version>3.5.0</version>
             </plugin>
 
-            <!-- SonarQube -->
+            <!-- SonarQube Maven Plugin -->
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
@@ -103,7 +108,7 @@
 
                 <executions>
 
-                    <!-- Attach JaCoCo agent before tests -->
+                    <!-- Attach JaCoCo Agent Before Tests -->
                     <execution>
                         <id>prepare-agent</id>
                         <goals>
@@ -111,7 +116,7 @@
                         </goals>
                     </execution>
 
-                    <!-- Generate coverage report after tests -->
+                    <!-- Generate HTML and XML Coverage Reports -->
                     <execution>
                         <id>report</id>
                         <phase>verify</phase>
