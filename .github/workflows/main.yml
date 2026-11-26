@@ -30,4 +30,4 @@ jobs:
           args: >
             -Dsonar.organization=testorgsm
             -Dsonar.projectKey=TestOrgsm_soft
-            run: mvn -B jacoco:prepare-agent verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar jacoco:report -Dsonar.organization=testorgsm -Dsonar.projectKey=TestOrgsm_soft
+run: mvn -B jacoco:prepare-agent verify jacoco:report org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.organization=testorgsm -Dsonar.projectKey=TestOrgsm_soft -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml
