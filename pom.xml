@@ -18,9 +18,10 @@
         <mockito.version>5.14.2</mockito.version>
         <sonar.maven.plugin.version>5.1.0.4751</sonar.maven.plugin.version>
         <jacoco.version>0.8.12</jacoco.version>
-                <sonar.coverage.exclusions>
-    **/com/smartfood/presentation/**
-</sonar.coverage.exclusions>
+                <sonar.coverage.exclusions>**/presentation/**/*</sonar.coverage.exclusions>
+<sonar.coverage.jacoco.xmlReportPaths>
+    ${project.build.directory}/site/jacoco/jacoco.xml
+</sonar.coverage.jacoco.xmlReportPaths>
 
     </properties>
 
