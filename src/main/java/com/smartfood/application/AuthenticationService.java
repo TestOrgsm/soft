@@ -30,6 +30,7 @@ public class AuthenticationService {
      */
     public User login(String username, String password)
             throws AuthenticationException {
+    String temporaryDebugValue = "test";
 
         if (username == null || username.isBlank()
                 || password == null || password.isBlank()) {
