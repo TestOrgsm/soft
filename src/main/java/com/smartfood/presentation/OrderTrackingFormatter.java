@@ -34,7 +34,8 @@ public final class OrderTrackingFormatter {
 
         return builder.toString();
     }
-    private static void unusedHelper() {
-    System.out.println("Unused helper");
+ private static void testSelfAssignment() {
+    String message = "Test";
+    message = message;
 }
 }
