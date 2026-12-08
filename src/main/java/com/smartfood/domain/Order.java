@@ -43,7 +43,7 @@ public class Order implements Serializable {
     private double calculateTotal(){return items.stream().mapToDouble(OrderItem::getSubtotal).sum();}
     public int getId(){return id;} public User getCustomer(){return customer;} public Restaurant getRestaurant(){return restaurant;}
     public List<OrderItem> getItems(){return Collections.unmodifiableList(items);} public DeliveryAddress getDeliveryAddress(){return deliveryAddress;}
-    public double getTotal(){return total;} public int getTotalItemCount(){return items.stream().mapToInt(OrderItem::getQuantity).sum();} public double getGrandTotal(){return total + getDeliveryFee();} public OrderStatus getStatus(){return status;}
+    public double getTotal(){return total;} public int getTotalItemCount(){return items.stream().mapToInt(OrderItem::getQuantity).sum();} public double getGrandTotal(){return total + getDeliveryFee();} public synchronized OrderStatus getStatus(){return status;}
     public OrderType getOrderType(){return orderType == null ? OrderType.STANDARD : orderType;}
     public LocalDateTime getScheduledTime(){return scheduledTime;} public double getDeliveryFee(){return deliveryFee;}
     public double getDeliveryDistanceKm(){return deliveryDistanceKm > 0 ? deliveryDistanceKm : 5.0;}
