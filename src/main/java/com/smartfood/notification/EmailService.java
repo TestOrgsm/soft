@@ -66,7 +66,6 @@ public class EmailService {
             Transport.send(message);
 
         } catch (Exception e) {
-            e.printStackTrace();
             throw new RuntimeException("Failed to send email", e);
         }
     }
