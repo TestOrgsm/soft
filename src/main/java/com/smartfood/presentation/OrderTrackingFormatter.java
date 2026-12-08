@@ -34,8 +34,5 @@ public final class OrderTrackingFormatter {
 
         return builder.toString();
     }
- private static void testSelfAssignment() {
-    String message = "Test";
-    message = message;
-}
+
 }
